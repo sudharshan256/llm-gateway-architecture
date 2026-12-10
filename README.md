@@ -86,6 +86,13 @@ FastAPI Gateway
 | Groq | groq/openai/gpt-oss-120b |
 | Cloudflare | cloudflare/@cf/meta/llama-3.3-70b-instruct-fp8-fast |
 
+
+
+## Dashboard Preview
+
+![LLM Gateway Dashboard](docs/dashboard.png)
+
+
 Provider availability depends on valid credentials, account access, model availability, and provider-side limits.
 
 ## Requirements
