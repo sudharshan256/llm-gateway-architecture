@@ -1,0 +1,53 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE and editor
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs
+*.log
+
+# Local development artifacts
+test-gemini.py
+z-jsonl files/
+
+# Experimental ML artifacts
+app/ml/artifacts/complexity_classifier_with_category_experimental.joblib
+
+# Intermediate dataset versions
+tests/dataset/llm_gateway_dataset_1800_*.jsonl
+tests/dataset/batch1_correction_log.jsonl
+tests/dataset/dataset_removal_log.jsonl
+tests/dataset/expected_behavior_*.jsonl
+tests/dataset/invalid_reasoning_records.jsonl
+tests/dataset/priority_correction_log.jsonl
+tests/dataset/priority_review_records.jsonl
+tests/dataset/reasoning_correction_log.jsonl
+tests/dataset/semantic_audit_flagged.jsonl
+tests/dataset/semantic_leakage_candidates.jsonl
+tests/dataset/near_duplicate_candidates.jsonl
+tests/dataset/training.jsonl
+tests/dataset/validation.jsonl
+tests/dataset/testing.jsonl

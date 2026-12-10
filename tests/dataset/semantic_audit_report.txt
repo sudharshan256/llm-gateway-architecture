@@ -1,0 +1,154 @@
+=================================================================
+LLM GATEWAY - SEMANTIC AUDIT DIAGNOSTICS
+=================================================================
+
+Total records: 1800
+Total diagnostic flags: 182
+
+-----------------------------------------------------------------
+COMPLEXITY BY CATEGORY
+-----------------------------------------------------------------
+
+coding
+  advanced: 1
+  complex: 41
+  moderate: 39
+  simple: 59
+
+creative_writing
+  complex: 30
+  moderate: 38
+  simple: 27
+
+data_analysis
+  advanced: 31
+  complex: 47
+  moderate: 39
+  simple: 15
+
+debugging
+  advanced: 23
+  complex: 27
+  moderate: 37
+  simple: 2
+
+general_knowledge
+  complex: 16
+  moderate: 36
+  simple: 81
+
+logical_reasoning
+  advanced: 23
+  complex: 40
+  moderate: 48
+  simple: 24
+
+mathematics
+  advanced: 26
+  complex: 38
+  moderate: 40
+  simple: 68
+
+multi_stage_workflow
+  advanced: 32
+  complex: 24
+  moderate: 31
+
+other
+  complex: 2
+
+planning
+  advanced: 19
+  complex: 40
+  moderate: 46
+  simple: 16
+
+professional_tasks
+  advanced: 19
+  complex: 30
+  moderate: 43
+  simple: 32
+
+research
+  advanced: 33
+  complex: 49
+  moderate: 33
+
+technical_design
+  advanced: 60
+  complex: 58
+  moderate: 28
+
+text_transformation
+  complex: 6
+  moderate: 29
+  simple: 49
+
+troubleshooting
+  advanced: 26
+  complex: 37
+  moderate: 58
+  simple: 28
+
+unknown
+  uncertain: 76
+
+-----------------------------------------------------------------
+REASONING BY COMPLEXITY
+-----------------------------------------------------------------
+
+advanced
+  high: 275
+  medium: 18
+
+complex
+  high: 270
+  medium: 215
+
+moderate
+  high: 1
+  low: 108
+  medium: 436
+
+simple
+  low: 400
+  medium: 1
+
+uncertain
+  low: 76
+
+-----------------------------------------------------------------
+STEPS BY COMPLEXITY
+-----------------------------------------------------------------
+
+advanced
+  few: 22
+  multiple: 271
+
+complex
+  few: 119
+  multiple: 329
+  single: 37
+
+moderate
+  few: 340
+  multiple: 85
+  single: 120
+
+simple
+  few: 12
+  multiple: 1
+  single: 388
+
+uncertain
+  single: 76
+
+-----------------------------------------------------------------
+FLAG REASONS
+-----------------------------------------------------------------
+Expected behavior contains fewer than five words: 99
+High context dependency without an obvious context reference: 78
+Very short prompt labelled advanced: 4
+Simple complexity paired with multiple steps: 1
+
+Diagnostic flags are review candidates, not confirmed errors.

@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM Gateway | Analytics Dashboard</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/dashboard.js" defer></script>
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">L</div>
+            <div>
+                <h2>LLM Gateway</h2>
+                <span>Monitoring Console</span>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#overview" class="nav-link active">▦ Overview</a>
+            <a href="#providers" class="nav-link">◈ Providers</a>
+            <a href="#performance" class="nav-link">◷ Performance</a>
+            <a href="#routing" class="nav-link">⌘ ML Routing</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                Gateway Dashboard
+            </div>
+            <small>Version 0.1.0</small>
+        </div>
+    </aside>
+
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">MONITORING / ANALYTICS</p>
+                <h1>Dashboard Overview</h1>
+                <p class="subtitle">
+                    Monitor requests, providers, performance and costs.
+                </p>
+            </div>
+
+            <div class="header-actions">
+                <select id="periodSelect">
+                    <option value="7">Last 7 days</option>
+                    <option value="30">Last 30 days</option>
+                    <option value="90">Last 90 days</option>
+                    <option value="365">Last 365 days</option>
+                </select>
+
+                <button id="refreshButton" class="refresh-button">
+                    ↻ Refresh
+                </button>
+            </div>
+        </header>
+
+
+        <section id="overview">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Key Metrics</h2>
+                    <p>Gateway activity and usage summary</p>
+                </div>
+                <span id="lastUpdated">Waiting for data...</span>
+            </div>
+
+
+            <div class="metrics-grid">
+
+                <div class="metric-card">
+                    <div class="metric-label">Total Requests</div>
+                    <div class="metric-value" id="totalRequests">--</div>
+                    <div class="metric-description">Requests received</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">Success Rate</div>
+                    <div class="metric-value" id="successRate">--</div>
+                    <div class="metric-description">Successful requests</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">Failed Requests</div>
+                    <div class="metric-value" id="failedRequests">--</div>
+                    <div class="metric-description">Unsuccessful requests</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">Average Latency</div>
+                    <div class="metric-value" id="averageLatency">--</div>
+                    <div class="metric-description">Response time</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">Total Tokens</div>
+                    <div class="metric-value" id="totalTokens">--</div>
+                    <div class="metric-description">Prompt + completion tokens</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">Known Estimated Cost</div>
+                    <div class="metric-value" id="estimatedCost">--</div>
+                    <div class="metric-description">USD · known pricing only</div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section id="providers">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Provider Analytics</h2>
+                    <p>Compare provider request distribution and performance</p>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="chart-card">
+                    <h3>Requests by Provider</h3>
+                    <p>Request distribution across providers</p>
+                    <div class="chart-container">
+                        <canvas id="providerChart"></canvas>
+                    </div>
+                    <div id="providerEmpty" class="empty-state hidden">
+                        No provider data available yet.
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Provider Latency</h3>
+                    <p>Average response time by provider</p>
+                    <div class="chart-container">
+                        <canvas id="latencyChart"></canvas>
+                    </div>
+                    <div id="latencyEmpty" class="empty-state hidden">
+                        No latency data available yet.
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section id="performance">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Performance Analytics</h2>
+                    <p>Cache efficiency and token consumption</p>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="chart-card">
+                    <h3>Cache Efficiency</h3>
+                    <p>Cache hits versus misses</p>
+                    <div class="chart-container">
+                        <canvas id="cacheChart"></canvas>
+                    </div>
+                    <div id="cacheEmpty" class="empty-state hidden">
+                        No cache data available yet.
+                    </div>
+                    <div class="cache-summary" id="cacheSummary">
+                        Hit rate: --
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Token Consumption</h3>
+                    <p>Prompt and completion tokens</p>
+                    <div class="chart-container">
+                        <canvas id="tokenChart"></canvas>
+                    </div>
+                    <div id="tokenEmpty" class="empty-state hidden">
+                        No token usage available yet.
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section id="routing">
+
+            <div class="section-heading">
+                <div>
+                    <h2>ML Routing Analytics</h2>
+                    <p>Prompt complexity and provider fallback activity</p>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+
+                <div class="chart-card">
+                    <h3>Prompt Complexity Distribution</h3>
+                    <p>Classification of incoming prompts</p>
+                    <div class="chart-container">
+                        <canvas id="complexityChart"></canvas>
+                    </div>
+                    <div id="complexityEmpty" class="empty-state hidden">
+                        No classification data available yet.
+                    </div>
+                </div>
+
+                <div class="chart-card fallback-card">
+                    <h3>Failover Statistics</h3>
+                    <p>Provider fallback activity</p>
+
+                    <div class="fallback-number" id="fallbackRequests">--</div>
+                    <div class="fallback-label">Fallback requests</div>
+
+                    <div class="fallback-rate" id="fallbackRate">--</div>
+                    <div class="fallback-label">Fallback rate</div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <div id="errorMessage" class="error-message hidden"></div>
+
+        <footer>
+            <span>Resilient & Cost-Optimized LLM Gateway</span>
+            <span>Analytics Dashboard · 0.1.0</span>
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

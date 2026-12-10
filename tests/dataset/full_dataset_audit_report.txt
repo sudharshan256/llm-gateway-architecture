@@ -1,0 +1,348 @@
+=================================================================
+LLM GATEWAY - FULL DATASET AUDIT
+=================================================================
+Total records: 1800
+Unique IDs: 1800
+Unique prompts: 1800
+Duplicate IDs: 0
+Duplicate prompts: 0
+
+=================================================================
+FIELD DISTRIBUTIONS
+=================================================================
+
+TASK_CATEGORY
+  coding: 140
+  creative_writing: 95
+  data_analysis: 132
+  debugging: 89
+  general_knowledge: 133
+  logical_reasoning: 135
+  mathematics: 172
+  multi_stage_workflow: 87
+  other: 2
+  planning: 121
+  professional_tasks: 124
+  research: 115
+  technical_design: 146
+  text_transformation: 84
+  troubleshooting: 149
+  unknown: 76
+
+COMPLEXITY
+  advanced: 291
+  complex: 484
+  moderate: 548
+  simple: 401
+  uncertain: 76
+
+REASONING_REQUIRED
+  high: 546
+  low: 586
+  medium: 668
+
+STEPS_REQUIRED
+  few: 493
+  multiple: 686
+  single: 621
+
+CONTEXT_DEPENDENCY
+  high: 79
+  none: 1358
+  some: 363
+
+CONFIDENCE
+  high: 1219
+  low: 79
+  medium: 502
+
+SPLIT
+  testing: 100
+  training: 1400
+  validation: 300
+
+=================================================================
+CROSS-FIELD ANALYSIS
+=================================================================
+
+TASK_CATEGORY BY COMPLEXITY
+  coding:
+    advanced: 1
+    complex: 41
+    moderate: 39
+    simple: 59
+  creative_writing:
+    complex: 30
+    moderate: 38
+    simple: 27
+  data_analysis:
+    advanced: 31
+    complex: 47
+    moderate: 39
+    simple: 15
+  debugging:
+    advanced: 23
+    complex: 27
+    moderate: 37
+    simple: 2
+  general_knowledge:
+    complex: 16
+    moderate: 36
+    simple: 81
+  logical_reasoning:
+    advanced: 22
+    complex: 40
+    moderate: 49
+    simple: 24
+  mathematics:
+    advanced: 25
+    complex: 37
+    moderate: 42
+    simple: 68
+  multi_stage_workflow:
+    advanced: 32
+    complex: 24
+    moderate: 31
+  other:
+    complex: 2
+  planning:
+    advanced: 19
+    complex: 40
+    moderate: 46
+    simple: 16
+  professional_tasks:
+    advanced: 19
+    complex: 30
+    moderate: 43
+    simple: 32
+  research:
+    advanced: 33
+    complex: 49
+    moderate: 33
+  technical_design:
+    advanced: 60
+    complex: 58
+    moderate: 28
+  text_transformation:
+    complex: 6
+    moderate: 29
+    simple: 49
+  troubleshooting:
+    advanced: 26
+    complex: 37
+    moderate: 58
+    simple: 28
+  unknown:
+    uncertain: 76
+
+COMPLEXITY BY REASONING_REQUIRED
+  advanced:
+    high: 275
+    medium: 16
+  complex:
+    high: 270
+    medium: 214
+  moderate:
+    high: 1
+    low: 109
+    medium: 438
+  simple:
+    low: 401
+  uncertain:
+    low: 76
+
+COMPLEXITY BY STEPS_REQUIRED
+  advanced:
+    few: 20
+    multiple: 271
+  complex:
+    few: 118
+    multiple: 329
+    single: 37
+  moderate:
+    few: 343
+    multiple: 85
+    single: 120
+  simple:
+    few: 12
+    multiple: 1
+    single: 388
+  uncertain:
+    single: 76
+
+COMPLEXITY BY CONTEXT_DEPENDENCY
+  advanced:
+    none: 76
+    some: 215
+  complex:
+    high: 1
+    none: 335
+    some: 148
+  moderate:
+    high: 1
+    none: 547
+  simple:
+    high: 1
+    none: 400
+  uncertain:
+    high: 76
+
+TASK_CATEGORY BY REASONING_REQUIRED
+  coding:
+    high: 22
+    low: 79
+    medium: 39
+  creative_writing:
+    low: 50
+    medium: 45
+  data_analysis:
+    high: 76
+    low: 15
+    medium: 41
+  debugging:
+    high: 37
+    low: 2
+    medium: 50
+  general_knowledge:
+    low: 91
+    medium: 42
+  logical_reasoning:
+    high: 48
+    low: 32
+    medium: 55
+  mathematics:
+    high: 17
+    low: 72
+    medium: 83
+  multi_stage_workflow:
+    high: 37
+    low: 8
+    medium: 42
+  other:
+    medium: 2
+  planning:
+    high: 41
+    low: 33
+    medium: 47
+  professional_tasks:
+    high: 35
+    low: 43
+    medium: 46
+  research:
+    high: 81
+    low: 1
+    medium: 33
+  technical_design:
+    high: 94
+    medium: 52
+  text_transformation:
+    low: 56
+    medium: 28
+  troubleshooting:
+    high: 58
+    low: 28
+    medium: 63
+  unknown:
+    low: 76
+
+SPLIT BY TASK_CATEGORY
+  testing:
+    coding: 5
+    creative_writing: 4
+    data_analysis: 8
+    debugging: 6
+    general_knowledge: 5
+    logical_reasoning: 8
+    mathematics: 10
+    multi_stage_workflow: 6
+    planning: 7
+    professional_tasks: 7
+    research: 8
+    technical_design: 9
+    text_transformation: 5
+    troubleshooting: 8
+    unknown: 4
+  training:
+    coding: 115
+    creative_writing: 78
+    data_analysis: 101
+    debugging: 66
+    general_knowledge: 111
+    logical_reasoning: 104
+    mathematics: 130
+    multi_stage_workflow: 66
+    other: 2
+    planning: 93
+    professional_tasks: 94
+    research: 84
+    technical_design: 114
+    text_transformation: 65
+    troubleshooting: 117
+    unknown: 60
+  validation:
+    coding: 20
+    creative_writing: 13
+    data_analysis: 23
+    debugging: 17
+    general_knowledge: 17
+    logical_reasoning: 23
+    mathematics: 32
+    multi_stage_workflow: 15
+    planning: 21
+    professional_tasks: 23
+    research: 23
+    technical_design: 23
+    text_transformation: 14
+    troubleshooting: 24
+    unknown: 12
+
+SPLIT BY COMPLEXITY
+  testing:
+    advanced: 24
+    complex: 24
+    moderate: 24
+    simple: 24
+    uncertain: 4
+  training:
+    advanced: 195
+    complex: 388
+    moderate: 452
+    simple: 305
+    uncertain: 60
+  validation:
+    advanced: 72
+    complex: 72
+    moderate: 72
+    simple: 72
+    uncertain: 12
+
+=================================================================
+PROMPT AND EXPECTED BEHAVIOR LENGTH
+=================================================================
+
+Prompt
+  Minimum words: 3
+  Maximum words: 54
+  Average words: 15.79
+  Median words: 16
+
+Expected behavior
+  Minimum words: 2
+  Maximum words: 36
+  Average words: 13.11
+  Median words: 13
+
+=================================================================
+RECORD INTEGRITY
+=================================================================
+Records with missing fields: 0
+Empty prompts: 0
+Empty expected behaviours: 0
+
+=================================================================
+IMPORTANT
+=================================================================
+This report describes the dataset; it does not
+automatically determine semantic correctness.
+Unusual distributions are investigation candidates,
+not confirmed annotation errors.

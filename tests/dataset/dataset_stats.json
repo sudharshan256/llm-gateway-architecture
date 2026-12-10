@@ -1,0 +1,46 @@
+{
+    "total_examples": 0,
+    "split_counts": {},
+    "complexity_counts": {},
+    "category_counts": {},
+    "category_complexity_distribution": {
+        "general_knowledge": {},
+        "coding": {},
+        "debugging": {},
+        "mathematics": {},
+        "logical_reasoning": {},
+        "creative_writing": {},
+        "research": {},
+        "data_analysis": {},
+        "technical_design": {},
+        "troubleshooting": {},
+        "planning": {},
+        "text_transformation": {},
+        "professional_tasks": {},
+        "multi_stage_workflow": {}
+    },
+    "targets": {
+        "complexity": {
+            "simple": 500,
+            "moderate": 500,
+            "complex": 500,
+            "advanced": 500
+        },
+        "categories": {
+            "general_knowledge": 150,
+            "coding": 200,
+            "debugging": 150,
+            "mathematics": 130,
+            "logical_reasoning": 130,
+            "creative_writing": 130,
+            "research": 150,
+            "data_analysis": 130,
+            "technical_design": 160,
+            "troubleshooting": 130,
+            "planning": 130,
+            "text_transformation": 130,
+            "professional_tasks": 130,
+            "multi_stage_workflow": 150
+        }
+    }
+}
